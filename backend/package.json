@@ -1,0 +1,24 @@
+{
+  "name": "zidio-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Supabase backend for the ZIDIO dashboard: migrations, seed data, SQL tests and local tooling.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "supabase:start": "npx supabase start",
+    "supabase:stop": "npx supabase stop",
+    "supabase:reset": "npx supabase db reset",
+    "db:reset": "scripts/db-reset.sh",
+    "db:test": "scripts/db-reset.sh && supabase/tests/run.sh",
+    "db:seed-storage": "node scripts/seed-storage.mjs",
+    "local:api": "node scripts/local-gateway.mjs",
+    "gen:types": "node scripts/gen-types.mjs",
+    "lint": "node --check scripts/local-gateway.mjs && node --check scripts/seed-storage.mjs && node --check scripts/gen-types.mjs && bash -n scripts/db-reset.sh supabase/tests/run.sh"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
